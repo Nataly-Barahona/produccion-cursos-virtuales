@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producción de Cursos Virtuales — Proceso y Seguimiento</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Producción de Cursos Virtuales</h1>
+      <span class="subtitle">Proceso industrial de montaje en plataforma · Seguimiento y cálculo de esfuerzo</span>
+    </div>
+    <div class="header-actions">
+      <button id="btnReporte" class="btn btn-primary" type="button">Generar reporte</button>
+      <button id="btnExportar" class="btn" type="button">Exportar Excel</button>
+      <button id="btnReiniciar" class="btn btn-ghost" type="button">Reiniciar avance</button>
+    </div>
+  </header>
+
+  <!-- Pestañas -->
+  <nav class="tabs" id="tabs">
+    <button class="tab activa" data-tab="dashboard" type="button">Resumen</button>
+    <button class="tab" data-tab="flujo" type="button">Flujo del proceso</button>
+    <button class="tab" data-tab="esfuerzo" type="button">Calculadora de esfuerzo</button>
+    <button class="tab" data-tab="entregas" type="button">Entregas del asesor</button>
+    <button class="tab" data-tab="recursos" type="button">Catálogo de recursos</button>
+  </nav>
+
+  <!-- ====================== RESUMEN ====================== -->
+  <section class="panel activa" id="panel-dashboard">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card alerts-card">
+      <div class="alerts-head"><h2>Alertas automáticas</h2></div>
+      <ul id="alertsList" class="alerts-list"></ul>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <h2>Avance por etapa del proceso</h2>
+        <canvas id="chartEtapas"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h2>Esfuerzo: Experto temático (horas)</h2>
+        <canvas id="chartEscenarios"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== FLUJO ====================== -->
+  <section class="panel" id="panel-flujo">
+    <div class="card">
+      <h2>Flujo del proceso de producción</h2>
+      <p class="muted">Marca el avance de cada etapa. El estado y los indicadores se actualizan solos.</p>
+      <div id="flow" class="flow"></div>
+    </div>
+    <div class="card">
+      <h2>Detalle de actividades por etapa</h2>
+      <div id="etapasDetalle"></div>
+    </div>
+  </section>
+
+  <!-- ====================== ESFUERZO ====================== -->
+  <section class="panel" id="panel-esfuerzo">
+    <div class="card">
+      <h2>Calculadora de esfuerzo del curso</h2>
+      <p class="muted">Ajusta las cantidades y la app calcula las horas de esfuerzo a partir de los tiempos reales del proceso.</p>
+      <div class="calc-grid">
+        <label>N.º de cursos <input type="number" id="calcCursos" min="1" value="1"></label>
+        <label>Unidades por curso <input type="number" id="calcUnidades" min="1" value="2"></label>
+        <label>Factor recursos por unidad <input type="number" id="calcFactor" min="1" step="1" value="1"></label>
+      </div>
+      <div class="calc-result" id="calcResultado"></div>
+    </div>
+
+    <div class="card">
+      <h2>Comparación de escenarios (Experto temático)</h2>
+      <table class="data-table" id="tablaEscenarios"></table>
+      <p class="muted" id="ahorroTexto"></p>
+    </div>
+
+    <div class="card">
+      <h2>Producción a escala</h2>
+      <table class="data-table" id="tablaEscala"></table>
+    </div>
+  </section>
+
+  <!-- ====================== ENTREGAS ====================== -->
+  <section class="panel" id="panel-entregas">
+    <div class="card">
+      <h2>Cronograma del asesor pedagógico</h2>
+      <p class="muted">8 procesos de entrega. Marca los realizados para ver el avance del acompañamiento.</p>
+      <table class="data-table" id="tablaEntregas"></table>
+    </div>
+  </section>
+
+  <!-- ====================== RECURSOS ====================== -->
+  <section class="panel" id="panel-recursos">
+    <div class="card">
+      <h2>Catálogo de recursos y tiempos de esfuerzo</h2>
+      <p class="muted">Tiempos reales del asesor por tipo de recurso (minutos).</p>
+      <input type="search" id="buscarRecurso" class="input" placeholder="Buscar recurso..." />
+      <table class="data-table" id="tablaRecursos"></table>
+    </div>
+  </section>
+
+  <!-- Modal del reporte -->
+  <div id="reporteModal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Reporte de seguimiento</h2>
+        <button id="btnCerrarReporte" class="btn btn-ghost" type="button">Cerrar</button>
+      </div>
+      <div id="reporteBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="btnImprimir" class="btn" type="button">Imprimir / PDF</button>
+        <button id="btnDescargarReporte" class="btn btn-primary" type="button">Descargar .html</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>Datos del proceso precargados. El avance se guarda automáticamente en este navegador.</span>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
